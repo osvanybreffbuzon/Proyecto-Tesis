@@ -1,0 +1,165 @@
+a {
+  text-decoration: none;
+}
+
+blockquote {
+  font-style: italic;
+  letter-spacing: 0.3rem;
+  color: #511991;
+}
+
+body {
+  padding: 0 !important;
+}
+.btn-behavior {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 999;
+  font-size: 5rem !important;
+}
+footer i {
+  color: #2c1c61;
+  padding: 2rem;
+  font-size: 2.5rem;
+}
+
+footer p {
+  color: #2c1c61;
+}
+hr {
+  height: 10px;
+  /*margin-top:5rem auto;*/
+  color: black;
+}
+#hero-image {
+  /* background-image: linear-gradient(30deg, blue, white);*/
+  background-image: url("https://copyrightfreepictures-database-183453.svg");
+}
+
+main h1 {
+  font-size: 8rem;
+  margin-top: 4rem;
+  letter-spacing: 0.5rem;
+  color: rgb(32, 28, 94);
+}
+main {
+  flex-grow: 1;
+}
+.marcellus-regular {
+  font-family: "Marcellus", serif;
+
+  font-weight: 600;
+
+  font-style: normal;
+}
+
+/*****Bootstrap styles*****/
+
+.navbar-nav {
+  margin-left: auto;
+}
+
+.navbar-brand img {
+  width: 5rem;
+  height: auto;
+}
+
+/********estilos del formulario********/
+.contact-form {
+  margin: 0 auto;
+
+  width: 80%;
+}
+
+.contact-form > * {
+  display: block;
+
+  margin: 1rem;
+
+  width: 100%;
+
+  padding: 0.5rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  font-family: sans-serif;
+
+  color: #000;
+}
+
+.contact-form [required]:valid {
+  border: thin solid green;
+}
+
+.contact-form [required]:invalid {
+  border: thin solid red;
+}
+
+.contact-form [type="submit"] {
+  margin: 0.5rem auto;
+
+  width: 80%;
+}
+
+.contact-form textarea {
+  resize: none;
+}
+
+.contact-error {
+  margin-top: -1rem;
+
+  background-color: red;
+
+  color: white;
+
+  font-family: "Bricolage Grotesque", sans-serif;
+
+  font-size: 60%;
+
+  width: 100%;
+
+  transition: all 800ms easy;
+}
+.none {
+  display: none;
+}
+
+.contact-error.isActive {
+  display: block;
+
+  animation: show-message 1s 1 normal 0s easy-out both;
+}
+
+#form input[type="text"] {
+  width: 80%;
+
+  display: block;
+
+  margin: 0 auto 10px;
+
+  line-height: 2;
+
+  padding: 5px;
+
+  border: 3px solid #dedede;
+
+  background-color: transparent;
+
+  border-radius: 5px;
+}
+
+#form input[type="submit"] {
+  width: 30%;
+
+  margin-right: 10px;
+}
+
+#form input[type="reset"] {
+  width: 30%;
+
+  margin-right: 10px;
+
+  display: ;
+}

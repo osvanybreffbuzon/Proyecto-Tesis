@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Proyecto Tesis</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>HTML5 Boilerplate</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <style>
+    :root {
+      --var-color: #6610f2;
+      --var-nav-link: #2c1c61;
+      --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2844, 89, 11, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    .navbar-toggler {
+      color: var(--var-color);
+    }
+
+    /*.navbar-toggler-icon{
+     background-image:var(--bs-navbar-toggler-icon-bg);
+    }*/
+    .nav-link {
+      color: var(--var-nav-link);
+    }
+  </style>
+</head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+<body class="d-flex flex-column justify-content-center bg-dark-subtle bg-body-tertiary m-0">
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+
+      <div class="container">
+
+        <a class="navbar-brand" href="">
+          <img src="https://img.icons8.com/?size=100&id=456&format=png&color=6610f2" alt="book" />
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+
+          <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+
+          <ul class="navbar-nav">
+
+            <li class="nav-item">
+
+              <a class="nav-link active" aria-current="page" href="#section1">Inicio</a>
+
+            </li>
+
+            <li class="nav-item">
+
+              <a class="nav-link" href="#section2">Acerca</a>
+
+            </li>
+
+            <li class="nav-item">
+
+              <a class="nav-link" href="#section3">Contacto</a>
+
+            </li>
+
+            <li class="nav-item dropdown">
+
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+
+                Otros
+
+              </a>
+
+              <ul class="dropdown-menu">
+
+                <li><a class="dropdown-item" href="#section4">Ejercicios</a></li>
+
+                <li><a class="dropdown-item" href="#">Descargas</a></li>
+
+                <li><a class="dropdown-item" href="#">Recursos</a></li>
+
+              </ul>
+
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </nav>
+  </header>
+  <button class="btn btn-behavior opacity-50 border-0"><i class="bi bi-arrow-up-circle-fill"></i></button>
+
+  <main class="p-0 flex-grow-1 bg-body-tertiary">
+    <section id="hero-image" class="hero-image min-vh-100 bg-body-tertiary mb-3 p-5 d-flex flex-column justify-content-center align-items-center">
+      <h1 class="text-center">Hola estudiante bienvenido a mi página web</h1>
+      <p class="text-center mt-5 fs-3">Si llegaste hasta aquí es porque te apasionan las bases de datos,aquí encontrarás una guía para que conoscas acerca de los sistemas de gestión de bases de datos relacionales como <a class="text-decoration-none" href="" target="_blank">Mysql</a>,
+        <a class="text-decoration-none" target="_blank">PostgreSQL</a>,<a class="text-decoration-none" href="" target="_blank">Oracle</a>,<a class="text-decoration-none" href="" target="blank">MariaDB</a> y <a class="text-decoration-none" href="" target="_blank">SQLite</a> donde haremos énfasis en este último.</>
+      <blockquote class="fw-600 mt-5 bg-body-tertiary p-5 fs-4 rounded">"Toda persona debería hacer tres cosas en la vida: sembrar un árbol, tener un hijo y escribir un libro."<span class="d-block fw-bold text-end">José Martí</pan>
+      </blockquote>
+    </section>
+    <div class="container">
+      <section id="section1" class="section1 min-vh-100 bg-body-tertiary rounded my-3 p-5">
+        <h2 class="text-primary fs-2">Índice</h2>
+        <hr class"bg-secondary">
+        <h3 class="d-inline-block mt-4 fs-2 text-left">Capítulo 1 </h3>
+        <span class="fs-2">Gestionando bases de datos</span>
+        <ol class="ul-link fs-4">
+          <li><a class="text-decoration-none" href="#section1">Introducción a los SGBD</a></li>
+          <li><a class="text-decoration-none" href="#section2">Creando bases de datos con SQLiteAdministrator</a></li>
+        </ol>
+        <hr>
+        <h3 class="text-left my-5 fs-2">Capítulo 1 Gestionando bases datos</h3>
+        <p class="fs-3">Desde que surge la actividad humana, el hombre tuvo la necesidad de organizar las formas de controlar de sus recursos. Luego ante el constante desarrollo de la información que ha venido sucediendo durante siglos se ha hecho necesario el perfeccionamiento de ese control de datos e informaciones así como el agilizar su procesamiento.
+
+          Ejemplo de situaciones que generan la necesidad de controles y procesamiento de los datos pueden ser: la reservación de un determinado paquete turístico; los datos que reflejan los daños al ecosistema por la actividad de la producción de bienes materiales; los datos del programa de salud para contabilizar la cantidad de personas afectadas por enfermedades crónicas como la Hipertensión Arterial; los datos de los diferentes libros que posee la biblioteca de una escuela; entre otros tipos de datos que se pueden generar en diferentes esferas de trabajo.
+
+          El análisis de la capacidad que poseen los sistemas informáticos para almacenar, controlar y procesar datos permitió establecer el vínculo entre los datos, la información y el control, o sea el principio de las Bases de Datos.
+
+          En la actualidad las Bases de Datos son ampliamente usadas y aplicadas en cualquier campo del saber, ya que es el modo más popular de almacenamiento de la información. Debido al desarrollo tecnológico de disciplinas como la electrónica y la informática la mayoría de estas bases de datos están en formato digital (Electrónico) ofreciendo un amplio rango de soluciones al problema de almacenar datos.
+
+          Hoy día los temas relacionados con las bases de datos son parte de la formación profesional en diversas carreras de la Educación Superior y la Enseñanza posgraduada. Por la importancia que tiene el procesamiento automatizado de datos y su utilización en la programación, en esta primera unidad estudiarás la forma de crear y gestionar una Base de Datos utilizando el SQLite como sistema completo de bases de datos que soporta múltiples tablas, índices, etc.</p>
+        <hr>
+        <summary class="shadow p-5 mt-6 bg-primary-subtle">
+          <h4 class="fs-3">¿Qué vas a aprender?</h4>
+          <details class="fs-3 p-3">
+            Bases de datos. Tipos, conceptos fundamentales, objetos, forma de crearlas y gestionarlas.
+          </details>
+        </summary>
+        <summary class=" mt-4 shadow p-5 bg-primary-subtle">
+
+          <h4 class="fs-3">¿Para qué me sirve?</h4>
+
+          <details class="fs-3 p-3">
+
+            Para almacenar información, reduciendo redundancia en los datos almacenados, permitiendo compartir dicha información manteniendo la integridad de los datos.
+
+          </details>
+
+        </summary>
+        <summary class="mt-4 shadow p-5 bg-primary-subtle">
+
+          <h4 class="fs-3">¿Qué debo saber?
+
+          </h4>
+
+          <details class="fs-3 p-3">
+
+            <ul>
+              <li>¿Qué es un dato?
+
+              </li>
+              <li>Elementos del diseño de una base de datos.
+
+              </li>
+              <li>¿Qué sistemas de aplicación permiten gestionar las bases de datos?
+
+              </li>
+            </ul>
+
+          </details>
+
+        </summary>
+
+      </section>
+      <hr>
+      <section id="section2" class="section2 min-vh-100 bg-body-tertiary rounded my-3 p-5 ">
+        <br>
+        <br>
+        <br>
+        <br>
+        <h3 class="text-text-left fw-bold fs-2">1.1 Introducción a los SGBD</h3>
+        <hr>
+        <h3>Definición</h3>
+        <article class="mt-5 border border-primary border-3 p-5">
+          <h4 class="fs-3">¿Qué es una base de datos?</h4>
+          <p class="fs-3 p-5 bg-primary-subtle mt-4">Es un conjunto de datos organizados e interrelacionados entre sí, que tienen una estructura lógica, almacenados con carácter más o menos permanente en un sistema informático, a los cuales se puede acceder con facilidad con diferentes propósitos.
+
+          </p>
+        </article>
+        <p class="fs-3 pt-5">El archivo que creamos por sí mismo, no constituye una base de datos, es la forma en la que está organizada la información la que da origen a la base de datos. </p>
+
+        <h3>Algo de historia</h3>
+        <p class="fs-3">El término base de datos fue acuñado por primera vez en 1963, en un simposio celebrado en California.
+
+        </p>
+        <h3>Definición</h3>
+        <article class="mt-5 border border-primary border-primary border-3 p-5">
+          <h4 class="f-3">¿Qué es un sistema de gestión de bases de datos?</h4>
+          <p class="fs-3 p-5 bg-primary-subtle mt-4">
+            Un Sistema de Gestión de Bases de Datos (SGBD) es un software que permite almacenar, organizar y manipular gran cantidad de datos en una o varias bases de datos integradas, manejando todas las solicitudes de acceso formuladas por los usuarios desde diferentes puntos de vista.
+
+          </p>
+        </article>
+        <p class="fs-3 mt-4">Dicho de otra forma es el software dedicado a servir de interfaz entre la base de datos, el usuario y las aplicaciones que la utilizan, permitiendo describir los elementos de datos con su estructura, sus interrelaciones y sus validaciones.
+          <br>
+          <br>
+          <mark class="fw-bold">Estos SGBD, creados para operar con las Bases de Datos (BD), reúnen las siguientes características generales:</mark>
+        </p>
+        <ol class="fs-3 fw-900">
+          <li>Independencia entre los datos y los programas de aplicación.
+
+          </li>
+          <li>Mínima redundancia de los datos.
+
+          </li>
+          <li>Rapidez de acceso a los datos.
+
+          </li>
+          <li> Independencia entre los datos y los dispositivos físicos.
+
+          </li>
+          <li> Máxima garantía de integridad de los datos.</li>
+          <li>Máxima protección contra fallos y errores.
+
+          </li>
+          <li>Control centralizado.
+
+          </li>
+
+        </ol>
+        <p class="fs-3">
+          Hoy día podemos encontrar una gran variedad de SGBD como representantes del software libre: PostgreSQL, Apache Derby, SQLite, MariaDB entre otros y como representantes del software propietario Oracle, Open Access, Microsoft Access, Fox Pro, entre otros.
+          <br>
+          <br>
+          En un sistema informático existen diferentes formas de almacenar información, esto da lugar a distintos modelos de organización de la base de datos: jerárquico, red, multidimensional, transaccional, orientada a objeto y relacional.
+          <br>
+          <br>
+          Estudiaremos SQLite, que es un SGBD relacional. Las bases de datos relacionales tienen como idea fundamental el uso de relaciones, donde se ofrecen muchos tipos de procesos de datos, como: simplicidad y generalidad, facilidad de uso para el usuario final, períodos cortos de aprendizaje y la información puede ser recuperada o almacenada mediante consultas que ofrecen una amplia flexibilidad y poder para administrar la información.
+          <br>
+          <br>
+          Después de conocer que los conceptos de BD y SGBD, nos ayudan a gestionar nuestros datos, proporcionando una estructura eficiente para almacenar y recuperar la información, podemos afirmar que el paso clave para un almacenamiento y recuperación eficiente de los datos es el proceso de planificación, es decir, antes de interactuar con el SGBD se debe realizar un trabajo de mesa con lápiz y papel.
+          <br>
+          <br>
+          El primer paso en el proceso del proyecto, es reconocer qué estructura tienen los datos de forma externa, la tarea que el SGBD debe realizar con los datos y la información que necesitamos gestionar.
+          <br>
+          <br>
+          Por ejemplo, una silla es una entidad u objeto, un automóvil, un empleado, un profesor, un educando, que son cosas concretas; pero también puede ser algo no tangible, como un suceso cualquiera, una cuenta de ahorro, o un concepto abstracto.
+        </p>
+        <h3>Definición</h3>
+
+        <article class="mt-5 border border-primary border-3 p-5">
+
+          <p class="fs-3 p-5 bg-primary-subtle mt-4">
+            <span class="fw-bold">Campo o atributo:</span>
+            es la unidad menor de información sobre un objeto (almacenada en la base) y representa una propiedad de un objeto (por ejemplo, el color). Sin embargo, hay que distinguir entre el nombre o tipo del atributo y el valor del atributo, ya que un nombre de atributo puede tomar diferentes valores sobre un cierto conjunto que se denomina dominio.
+          </p>
+
+        </article>
+        <p class="mt-5 fs-3">A un valor de un atributo determinado o definido en el dominio dado, en un cierto momento del tiempo, se denomina ocurrencia del atributo.</p>
+
+        <p class="fs-3">Por ejemplo:</p>
+
+        <div class="d-inline fs-3">Atributo</div> <span class="fs-3 ms-2 fw-bold">Color</span>
+        <br>
+        <div class="d-inline fs-3">Dominio</div>
+        <span class="fs-3 ms-2 fw-bold">{Azul, Rojo, Verde,...}</span>
+        <br>
+        <div class="d-inline fs-3">Ocurrencia</div><span class="fs-3 ms-2 fw-bold">Rojo</span>
+
+        <h3 class="mt-5">Definición</h3>
+
+        <article class="mt-5 border border-primary border-3 p-5">
+
+          <p class="fs-3 p-5 bg-primary-subtle mt-4">
+
+            Una colección de campos asociados es un artículo o registro y representa un objeto con sus propiedades.
+
+          </p>
+        </article>
+        <p class="mt-5 fs-3">Por ejemplo: el nombre o tipo de artículo puede ser “Profesor”, que esté formado por los siguientes tipos de campos o atributos:
+
+        </p>
+        <div class="d-inline fs-3 fw-bold">NUM_IDENT:</div><span class="fs-3 ms-2">número de identidad del profesor</span><br>
+        <div class="d-inline fs-3 fw-bold">NOM_PROF:</div><span class="fs-3 ms-2">nombre del profesor</span>
+        <br>
+        <div class="d-inline fs-3 fw-bold">CAT_DOC:</div><span class="fs-3 ms-2">categoría docente del profesor</span>
+        <br>
+        <div class="d-inline fs-3 fw-bold">DPTO:</div><span class="fs-3 ms-2">departamento docente al que pertenece el profesor.</span>
+        <br>
+        <p class="fs-3 ms-2">Una <span class="fw-bold">ocurrencia</span> de este artículo puede ser:
+
+          <span class="fw-bold">45112801731 Hdez Roberto PA Computación.</span>
+
+          El tercer nivel es de los datos propiamente dichos, representados mediante cadenas de caracteres o de bits. En este nivel es necesario tener en cuenta la diferencia entre tipo de dato y valor del dato.
+
+          Pasemos ahora estudiar algunos de los elementos de una base de datos relacional.
+
+          El primer elemento es la tabla donde almacenaremos el conjunto de datos, es el objeto más importante de nuestra base de datos y está formada por columnas que corresponden a cada uno de los campos o atributos, las cuales deben tener un nombre. Por otros lados, las filas conforman lo que llamamos registros o artículos.
+
+          Pero una BD no está compuesta sólo por las Tablas; otros elementos ayudan a hacer más viable el procesamiento de los datos por los SGBD, ellos son: las consultas, los formularios y los informes.
+        </p>
+        <h3>Definición</h3>
+
+        <article class="mt-5 mb-5 border border-primary border-3 p-5">
+
+          <p class="fs-3 p-5 bg-primary-subtle mt-4">
+
+            <span class="fw-bold">Consultas:</span>
+            Las consultas son herramientas que permiten hacer flexible el tratamiento del conjunto de datos, respondiendo a una pregunta que se le hace a la BD, pudiendo utilizarse para ver y analizar datos de las tablas de diferentes maneras.
+
+          </p>
+
+        </article>
+        <h3>Definición</h3>
+
+        <article class="mt-5 mb-5 border border-primary border-3 p-5">
+
+          <p class="fs-3 p-5 bg-primary-subtle mt-4">
+
+            <span class="fw-bold">Formularios:</span>
+
+            Los formularios son una herramienta para hacer más amistosos los recursos de los SGBD, conduce a facilitar la entrada y salida de información digital por pantalla y la opción de impresión en papel, al tener la posibilidad de establecer un formato en pantalla para la captura y lectura de datos y su posible impresión en papel, acorde a sus necesidades.
+
+          </p>
+
+        </article>
+        <h3>Definición</h3>
+
+        <article class="mt-5 mb-5 border border-primary border-3 p-5">
+
+          <p class="fs-3 p-5 bg-primary-subtle mt-4">
+
+            <span class="fw-bold">Informes:</span>
+            Los informes son la herramienta que permite preparar los registros de la base de datos de forma personalizada para imprimirlos.
+
+          </p>
+
+        </article>
+        <p class="fs-3">Ya hemos analizado los conceptos fundamentales que debes conocer sobre las Bases De Datos y los Sistemas de Gestión de Bases de Datos. Pasemos ahora a la creación de bases de datos sencillas utilizando como herramienta el SQLiteAdministrator como SGBD. Aplicación sencilla que permite administrar bases de datos SQLite.
+
+        </p>
+        <h3 class="text-text-left fw-bold fs-2 mt-5">1.2 Creando bases de datos con SQLiteAdministrator.
+
+        </h3>
+
+        <hr>
+        <p class="fs-3">Comencemos analizando las características de SQLite.
+
+          SQLite es un SGBD muy similar al conocido Access del mundo Office. SQLite es una biblioteca en C que implementa un motor de bases de datos SQL, fue escrito por D. RichasdHipp en el año 200 y es un proyecto de código abierto, pero a diferencia de este posee una serie de ventajas que explicaremos a continuación. Para comenzar es multiplataforma y cumple con los estándares (en su mayoría) SQL92, es ideal para trabajar con volúmenes medianos o pequeños de información, de manera ágil y eficiente, aunque sus diseñadores plantean que es posible manejar bases de datos de 2 terabytes sin mayores inconvenientes. Además debemos tener claro que SQLite es una base de datos embebida, por lo que no requiere de un programa adicional para ejecutarse, sólo basta con agregar el archivo de la base de datos al instalador de nuestra aplicación para que sea funcional en cualquier máquina donde se instale.
+
+          Este es un sistema completo de bases de datos que soporta múltiples tablas, índices, triggers y vistas. El formato de la base de datos es multiplataforma e indistintamente se puede utilizar el mismo archivo en sistemas de 32 y 64 bits y se almacena en un único fichero, emplea registros de tamaño variable de forma tal que se utiliza el espacio en disco que es realmente necesario en cada momento.
+
+          Tiene un código fuente entendible y accesible para programadores promedio, aunque para explotar el sistema no hay que ser programador. Todas las funciones y estructuras están bien documentadas. No necesita un proceso desde un servidor ya que lee y escribe directamente sobre archivos que se encuentran en el disco duro.
+
+          Existe un programa independiente de nombre SQLite que puede ser utilizado para consultar y gestionar los ficheros de base de datos SQLite. También sirve como ejemplo para la escritura de aplicaciones utilizando la biblioteca SQLite.
+
+          SQLite se puede usar en modo ventana de comandos (Shell) o embebido en aplicaciones de código (casi cualquier lenguaje de programación directamente o indirectamente) por ejemplo C, C++, Bash, etc. Se puede utilizar con OpenOffice mediante la aplicación de los manipuladores ODBC adecuados.
+
+          En la actualidad gestionar las bases de datos SQLite se hace muy fácil con SQLiteAdministrator, herramientas totalmente gratuita y funcional en todos los operativos hasta la fecha, además tienen el agregado de que se puede configurar el idioma español. Esta aplicación será la que emplearás para la gestión de tus bases de datos, También pudiera hablarse de otras herramientas para la gestión de Base de Datos SQLite como SQLiteManagent, SQLiteExpert, etc. Además de que navegadores como el Firefox poseen plugins para gestionar Base de Datos SQLite.
+
+          En todos ellos los principios de funcionamiento son los mismos.
+
+          Ahora te proponemos comenzar analizando la interfaz de trabajo y las principales opciones del SQLiteAdministrator.
+
+          Lo primero que debes hacer es ejecutar la aplicación, que como no necesita ser instalada en nuestro ordenador, te resultará muy fácil pues sólo deberás abrir la carpeta que contiene el archivo ejecutable llamado “SQLiteadmin.exe” y dar doble clic sobre él.</p>
+      </section>
+      <hr>
+      <section class="section3 min-vh-100 bg-body-tertiary my-3 d-flex flex-column justify-content-center align-items-center" id="section3">
+        <h2 class="fs-2 text-center"> Si les gustó el contenido me pueden enviar sus comentarios </h2>
+
+        <form class="contact-form shadow" action="formsubmit.co/osvanybreffbuzon@gmail.com" method="POST">
+
+          <legend>Ingrese los datos</legend>
+
+          <input name="name" type="text" placeholder="Entre el nombre" required pattern="^[A-Za-zÁáÉéÍíÓóÚúÜüÑñ\s]+$" title="Nombre solo acepta letras y espacios en blanco" </input>
+
+          <input name="email" type="email" placeholder="Entre el correo" required title="Email solo acepta un correo válido" </input>
+
+          <input name="subject" type="text" required placeholder="Entre el asunto" title="El campo asunto es requerido" </input>
+
+          <textarea name="comments" cols="50" rows="3" required placeholder="Escriba un comentario" data-pattern="^.{1,250}$" title="El campo solo admite 250 caracteres"></textarea>
+
+          <input type="submit" value="Enviar" </input>
+
+          <div class="contact-form-loader none">
+
+            <p class="text-center fs-3">Enviando los datos</p>
+
+          </div>
+
+          <div class="contact-form-response none">
+
+            <p class="text-center fs-3">Los datos han sido enviados</p>
+
+          </div>
+
+        </form>
+      </section>
+      <hr>
+      <section class="section4 min-vh-100 bg-body-tertiary my-3" id="section4">
+        <h2 class="fs-2 text-center mt-5">En esta sección te propongo los siguientes ejercicios para que consoliden tus conocimientos</h2>
+        <h3 class="fw-bold fs-2 mt-5">Actividad práctica guiada</h3>
+        <p class="fs-3 mt-5">En tu escuela se desea controlar la bibliografía existente como fondo bibliotecario teniendo en cuenta el Título de la publicación, Autor, Tipo de publicación, otros autores, cuidad de edición, editorial, año, cantidad de páginas, clasificación y precio. Crea la base de datos que permita solucionar este problema y muestra cuántas publicaciones pertenecen a la editorial Pueblo y Educación.
+
+          Nota: Para solucionar el ejercicio ve a la biblioteca de tu escuela y recopila toda la información necesaria para introducir al menos 10 registros en tu tabla.</p>
+        <h3 class="fw-bold fs-2 mt-5">Actividad práctica guiada 2</h3>
+        <p class="fs-3 mt-5">Una empresa de taxis de Ciudad de la Habana ofrece servicio a varios hospitales de esa ciudad. En la empresa trabajan choferes, de los cuales se conoce su número de identidad, nombre y años de servicio. De los taxis de la empresa se tiene registro la chapa, el número del motor, la marca y el modelo. Un taxi puede ser conducido por diferentes choferes en distintos momentos, pero un chofer siempre conduce el mismo taxi. Además, se conoce la cantidad de kilómetros totales recorridos por un chofer en su taxi. De cada hospital se conoce su nombre, tipo y dirección. Un chofer le brinda servicios (realiza viajes) a distintos hospitales y a un hospital le brindan servicios distintos choferes, así como se tiene información de la cantidad de viajes realizados por cada chofer a cada hospital. Crea la base de datos que permita controlar la información relacionada con los taxis, sus choferes y rutas.
+
+        </p>
+      </section>
+      <hr>
+      <section class="section5 min-vh-100 bg-body-tertiary shadow rounded my-3">Section 5</section>
+
+  </main>
+  </div>
+  <footer class="vh-40 p-5 justify-content-center align-items-center bg-body-tertiary">
+    <section class="container d-flex justify-content-between align-items-center">
+      <a class="icon"><i class="bi bi-whatsapp"></i></a>
+      <a class="icon"><i class="bi bi-instagram"></i></a>
+      <a class="icon"><i class="bi bi-facebook"></i></a>
+      <a class="icon"><i class="bi bi-github"></i></a>
+    </section>
+    <p class="text-center mt-5">&copyTodos los derechos reservados</p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script>
+    const navbarCollapse = new bootstrap.Collapse("#navbarNavDropdown", {
+      toggle: false
+    })
+    document.addEventListener("click", (e) => {
+      if (!e.target.matches(".navbar a")) return false;
+      else
+        return navbarCollapse.hide();
+    })
+  </script>
+</body>
+
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
