@@ -1,0 +1,245 @@
+
+*,
+*::after,
+*::before{
+box-sizing:border-box;	
+	
+}
+
+a {
+  text-decoration: none;
+}
+
+blockquote {
+  font-style: italic;
+  letter-spacing: 0.3rem;
+  
+}
+
+body {
+  padding: 0 !important;
+}
+
+.btn-behavior {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 999;
+  font-size: 3rem !important;
+  transition: color .3s ease;
+}
+.btn-behavior:hover{
+	color:magenta;
+	
+}
+footer i {
+  transition:.3s ease;
+  color: #2c1c61;
+  padding: 2rem;
+  font-size: 2.5rem;
+}
+
+footer i:hover{
+	
+	color:magenta;
+}
+
+footer p {
+  transition:.3s ease;	
+  color: #2c1c61;
+}
+
+footer p:hover {
+  color: indigo;
+}
+
+hr {
+  height: 10px;
+  /*margin-top:5rem auto;*/
+  color: black;
+}
+
+#hero-image {
+  background: linear-gradient(rgb(255 255 255 / .7), rgb(255 255 255 / .7)),
+              url("./hero.jpg") center / cover no-repeat;
+}
+
+main h1 {
+  font-size: clamp(1.8rem, 6vw, 3.5rem);
+  margin-top: 4rem;
+  letter-spacing: .05em;
+}
+
+main {
+  flex-grow: 1;
+}
+
+.marcellus-regular {
+  font-family: "Marcellus", serif;
+
+  font-weight: 600;
+
+  font-style: normal;
+}
+
+
+
+/*****Bootstrap styles*****/
+
+.content-img { width: 70%; height: auto; }
+@media (max-width: 768px) { .content-img { width: 100%; } }
+	
+	
+
+.navbar-nav {
+  margin-left: auto;
+}
+
+.nav-item .nav-link{
+	color:#140067;
+	transition: color .3s ease;
+	
+}
+
+.nav-item .nav-link:hover{
+	color:magenta;
+	
+}
+.dropdown-menu .dropdown-item{
+	color:#140067;
+	transition:all .3s ease;
+}
+
+.dropdown-menu .dropdown-item:hover{
+	color:#fff;
+	background-color:#adb5bd;
+}
+.navbar-brand img {
+  width: 5rem;
+  height: auto;
+}
+.text-iframe{
+ color:#6f42c1;
+ transition:.3s ease;	
+	
+}
+
+.text-iframe:hover{
+	color:#0dcaf0;
+
+}
+
+/********estilos del formulario********/
+.contact-form {
+  margin: 0 auto;
+  
+ 
+}
+
+.contact-form > *,.contact-form-loader{
+  display: block;
+
+  margin: 1rem;
+
+  width: 90%;
+
+  padding: 0.5rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  font-family: sans-serif;
+
+  color: #000;
+}
+
+.contact-form [required]:user-valid {
+  border: thin solid green;
+}
+
+.contact-form [required]:user-invalid {
+  border: thin solid red;
+}
+
+.contact-form [type="submit"] {
+  margin: 0.5rem auto;
+
+  width: 80%;
+}
+
+.contact-form textarea {
+  resize: none;
+}
+
+.contact-error {
+  margin-top: -1rem;
+
+  background-color: red;
+
+  color: white;
+
+  font-family: "Bricolage Grotesque", sans-serif;
+
+  font-size: 60%;
+
+  width: 90%;
+
+  transition: all 800ms ease;
+}
+.none {
+  display: none;
+}
+
+.contact-error.isActive {
+  display: block;
+
+  animation: show-message 1s 1 normal 0s ease-out both;
+}
+
+#form input[type="text"] {
+  width: 80%;
+
+  display: block;
+
+  margin: 0 auto 10px;
+
+  line-height: 2;
+
+  padding: 5px;
+
+  border: 3px solid #dedede;
+
+  background-color: transparent;
+
+  border-radius: 5px;
+}
+
+#form input[type="submit"] {
+  width: 20%; 
+}
+
+#form input[type="reset"] {
+  width: 30%;
+
+  margin-right: 10px;
+
+}
+
+.material-symbols-outlined{
+	transition:.3s ease;
+	color:#6610f2
+}
+
+.material-symbols-outlined:hover{
+	color:magenta;
+}
+
+h3[class="fw-bold fs-4 mt-6 d-inline ms-2"]{
+	transition:.3s ease;
+	color:#6610f2;
+}
+
+h3[class="fw-bold fs-4 mt-6 d-inline ms-2"]:hover{
+	color:magenta;
+	
+}

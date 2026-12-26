@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+
+<head>
+
+  
+<meta charset="utf-8">
+
+  
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+<title>Bases de datos y SQLite</title>
+   
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=assignment" />
+  
+<link rel="stylesheet" href="style.css">
+<style>
+    
+:root {
+      --var-color: #6610f2;
+      --var-nav-link: #2c1c61;
+      --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath stroke='rgba%2844, 89, 11, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    .navbar-toggler {
+      color: var(--var-color);
+    }
+
+    /*.navbar-toggler-icon{
+     background-image:var(--bs-navbar-toggler-icon-bg);
+    }*/
+    
+  </style>
+
+</head>
+
+<body class="d-flex flex-column justify-content-center bg-dark-subtle bg-body-tertiary m-0">
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+
+      <div class="container">
+
+        <a class="navbar-brand" href="">
+          <img src="https://img.icons8.com/?size=70&id=456&format=png&color=6610f2" alt="book" />
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+
+          <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+
+          <ul class="navbar-nav ms-auto">
+
+            <li class="nav-item">
+
+              <a class="nav-link active" aria-current="page" href="#section1">Inicio</a>
+
+            </li>
+
+            <li class="nav-item">
+
+              <a class="nav-link" href="#section2">Acerca</a>
+
+            </li>
+
+            <li class="nav-item">
+
+              <a class="nav-link" href="#section3">Contacto</a>
+
+            </li>
+
+            <li class="nav-item dropdown">
+
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+
+                Otros
+
+              </a>
+
+              <ul class="dropdown-menu">
+
+                <li><a class="dropdown-item" href="#section4">Ejercicios</a></li>
+
+               
+
+                <li><a class="dropdown-item" href="#section5">Recursos</a></li>
+
+              </ul>
+
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </nav>
+  </header>
+  <button type="button" class="btn btn-behavior opacity-50 border-0" aria-label="Subir"><i class="bi bi-arrow-up-circle-fill"></i></button>
+
+  <main class="p-0 flex-grow-1 bg-body-tertiary">
+   <div id="hero-image">
+    <section class="hero-image min-vh-100 mb-3 p-5 d-flex flex-column justify-content-center align-items-center">
+      <h1 class="text-center text-dark">Hola estudiante bienvenido a mi página web</h1>
+      <p class="text-center mt-5 fs-6 text-dark">Si llegaste hasta aquí es porque te apasionan las bases de datos, aquí encontrarás una guía para que conozcas acerca de los sistemas de gestión de bases de datos relacionales como <a href="https://www.mysql.com" target="_blank" rel="noopener">MySQL</a>,
+        <a href="https://www.postgresql.org" target="_blank" rel="noopener">PostgreSQL</a>,<a href="https://www.oracle.com/database/" target="_blank" rel="noopener">Oracle</a>,<a href="https://mariadb.org" target="_blank" rel="noopener">MariaDB</a> y <a href="https://sqlite.org" target="_blank" rel="noopener">SQLite</a> donde haremos énfasis en este último.</p>
+      <blockquote class="fw-600 mt-5 bg-body-tertiary p-5 fs-5 rounded text-secondary-emphasis">"Toda persona debería hacer tres cosas en la vida: sembrar un árbol, tener un hijo y escribir un libro."<span class="d-block fw-bold text-end">José Martí</span>
+      </blockquote>	  
+    </section>
+	</div>
+    <div class="container">
+      <section id="section1" class="section1 min-vh-100 bg-body-tertiary rounded mb-2 p-5">
+        <h2 class="text-primary fs-5">Índice</h2>
+        <hr>
+        <h3 class="d-inline-block mt-4 fs-5 text-left">Capítulo 1 </h3>
+        <span class="fs-5">Gestionando bases de datos</span>
+        <ol class="ul-link fs-5">
+          <li><a href="#section2">Introducción a los SGBD</a></li>
+          <li><a href="#creando">Creando bases de datos con SQLiteAdministrator</a></li>
+        </ol>
+        <hr>
+        <h3 class="text-left my-5 fs-2 text-secondary">Capítulo 1 Gestionando bases de datos</h3>
+		<img class="content-img d-block mx-auto shadow" src="./hero-image.jpg" alt="Ilustración de bases de datos" loading="lazy">
+        <p class="fs-6 mt-4">Desde que surge la actividad humana, el hombre tuvo la necesidad de organizar las formas de controlar sus recursos. Luego ante el constante desarrollo de la información que ha venido sucediendo durante siglos se ha hecho necesario el perfeccionamiento de ese control de datos e informaciones así como el agilizar su procesamiento.
+
+          Ejemplo de situaciones que generan la necesidad de controles y procesamiento de los datos pueden ser: la reservación de un determinado paquete turístico; los datos que reflejan los daños al ecosistema por la actividad de la producción de bienes materiales; los datos del programa de salud para contabilizar la cantidad de personas afectadas por enfermedades crónicas como la Hipertensión Arterial; los datos de los diferentes libros que posee la biblioteca de una escuela; entre otros tipos de datos que se pueden generar en diferentes esferas de trabajo.
+
+          <br>
+		  <br>
+		  El análisis de la capacidad que poseen los sistemas informáticos para almacenar, controlar y procesar datos permitió establecer el vínculo entre los datos, la información y el control, o sea el principio de las Bases de Datos.
+
+          En la actualidad las Bases de Datos son ampliamente usadas y aplicadas en cualquier campo del saber, ya que es el modo más popular de almacenamiento de la información. Debido al desarrollo tecnológico de disciplinas como la electrónica y la informática la mayoría de estas bases de datos están en formato digital (Electrónico) ofreciendo un amplio rango de soluciones al problema de almacenar datos.
+          <br>
+		  <br>
+          Hoy día los temas relacionados con las bases de datos son parte de la formación profesional en diversas carreras de la Educación Superior y la Enseñanza posgraduada. Por la importancia que tiene el procesamiento automatizado de datos y su utilización en la programación, en esta primera unidad estudiarás la forma de crear y gestionar una Base de Datos utilizando el SQLite como sistema completo de bases de datos que soporta múltiples tablas, índices, etc.</p>
+        <hr>
+        <details class="shadow p-3 mt-6 bg-primary-subtle fs-6">
+<summary class="fw-bold">¿Qué vas a aprender?</summary>
+<div class="p-3 fw-semibold">Bases de datos. Tipos, conceptos fundamentales, objetos, forma de crearlas y gestionarlas.</div>
+</details>
+        <details class="mt-4 shadow p-3 bg-primary-subtle fs-6">
+<summary class="fw-bold">¿Para qué me sirve?</summary>
+<div class="p-3 fw-semibold">Para almacenar información, reduciendo redundancia en los datos almacenados, permitiendo compartir dicha información manteniendo la integridad de los datos.</div>
+</details>
+        <details class="mt-4 shadow p-3 bg-primary-subtle fs-6">
+<summary class="fw-bold">¿Qué debo saber?</summary>
+<div class="p-3 fw-semibold"><ul>
+              <li>¿Qué es un dato?
+
+              </li>
+              <li>Elementos del diseño de una base de datos.
+
+              </li>
+              <li>¿Qué sistemas de aplicación permiten gestionar las bases de datos?
+
+              </li>
+            </ul></div>
+</details>
+
+      </section>
+      <hr>
+      <section id="section2" class="section2 min-vh-100 bg-body-tertiary rounded my-3 p-5 ">
+        <br>
+        <br>
+        <br>
+        <br>
+        <h3 class="text-left fw-bold fs-2 mt-2 text-secondary">1.1 Introducción a los SGBD</h3>
+        <hr>
+        <h3 class="fs-5 text-decoration-underline">Definición</h3>
+        <article class="mt-5 p-3 bg-secondary rounded">
+          <h4 class="fs-6 text-light">¿Qué es una base de datos?</h4>
+          <p class="fs-6 p-3 bg-primary-subtle mt-4 fw-semibold">Es un conjunto de datos organizados e interrelacionados entre sí, que tienen una estructura lógica, almacenados con carácter más o menos permanente en un sistema informático, a los cuales se puede acceder con facilidad con diferentes propósitos.
+
+          </p>
+        </article>
+        <p class="fs-6 pt-5">El archivo que creamos por sí mismo, no constituye una base de datos, es la forma en la que está organizada la información la que da origen a la base de datos. </p>
+
+        <h3 class="fs-5">Algo de historia</h3>
+        <p class="fs-6">El término base de datos fue acuñado por primera vez en 1963, en un simposio celebrado en California.
+
+        </p>
+        <h3 class="fs-5 text-decoration-underline">Definición</h3>
+        <article class="mt-5 p-3 bg-secondary rounded">
+          <h4 class="fs-6 text-light">¿Qué es un sistema de gestión de bases de datos?</h4>
+          <p class="fs-6 p-5 bg-primary-subtle mt-4 fw-semibold">
+            Un Sistema de Gestión de Bases de Datos (SGBD) es un software que permite almacenar, organizar y manipular gran cantidad de datos en una o varias bases de datos integradas, manejando todas las solicitudes de acceso formuladas por los usuarios desde diferentes puntos de vista.
+
+          </p>
+        </article>
+        <p class="fs-6 mt-4">Dicho de otra forma es el software dedicado a servir de interfaz entre la base de datos, el usuario y las aplicaciones que la utilizan, permitiendo describir los elementos de datos con su estructura, sus interrelaciones y sus validaciones.
+          <br>
+          <br>
+          <mark class="fw-bold">Estos SGBD, creados para operar con las Bases de Datos (BD), reúnen las siguientes características generales:</mark>
+        </p>
+        <ol class="fs-6 fw-bold">
+          <li class="p-2">Independencia entre los datos y los programas de aplicación.
+
+          </li>
+          <li class="p-2">Mínima redundancia de los datos.
+
+          </li>
+          <li class="p-2">Rapidez de acceso a los datos.
+
+          </li>
+          <li class="p-2"> Independencia entre los datos y los dispositivos físicos.
+
+          </li>
+          <li class="p-2"> Máxima garantía de integridad de los datos.</li>
+          <li>Máxima protección contra fallos y errores.
+
+          </li>
+          <li class="p-2">Control centralizado.
+
+          </li>
+
+        </ol>
+        <p class="fs-6">
+          Hoy día podemos encontrar una gran variedad de SGBD como representantes del software libre: PostgreSQL, Apache Derby, SQLite, MariaDB entre otros y como representantes del software propietario Oracle, Open Access, Microsoft Access, Fox Pro, entre otros.
+          <br>
+          <br>
+          En un sistema informático existen diferentes formas de almacenar información, esto da lugar a distintos modelos de organización de la base de datos: jerárquico, red, multidimensional, transaccional, orientada a objeto y relacional.
+          <br>
+          <br>
+          Estudiaremos SQLite, que es un SGBD relacional. Las bases de datos relacionales tienen como idea fundamental el uso de relaciones, donde se ofrecen muchos tipos de procesos de datos, como: simplicidad y generalidad, facilidad de uso para el usuario final, períodos cortos de aprendizaje y la información puede ser recuperada o almacenada mediante consultas que ofrecen una amplia flexibilidad y poder para administrar la información.
+          <br>
+          <br>
+          Después de conocer que los conceptos de BD y SGBD, nos ayudan a gestionar nuestros datos, proporcionando una estructura eficiente para almacenar y recuperar la información, podemos afirmar que el paso clave para un almacenamiento y recuperación eficiente de los datos es el proceso de planificación, es decir, antes de interactuar con el SGBD se debe realizar un trabajo de mesa con lápiz y papel.
+          <br>
+          <br>
+          El primer paso en el proceso del proyecto, es reconocer qué estructura tienen los datos de forma externa, la tarea que el SGBD debe realizar con los datos y la información que necesitamos gestionar.
+          <br>
+          <br>
+          Por ejemplo, una silla es una entidad u objeto, un automóvil, un empleado, un profesor, un educando, que son cosas concretas; pero también puede ser algo no tangible, como un suceso cualquiera, una cuenta de ahorro, o un concepto abstracto.
+        </p>
+        <h3 class="fs-5 text-decoration-underline">Definición</h3>
+
+        <article class="mt-5 p-3 bg-secondary rounded">
+
+          <p class="fs-6 p-5 bg-primary-subtle mt-4 fw-semibold">
+            <span class="fw-bold">Campo o atributo:</span>
+            es la unidad menor de información sobre un objeto (almacenada en la base) y representa una propiedad de un objeto (por ejemplo, el color). Sin embargo, hay que distinguir entre el nombre o tipo del atributo y el valor del atributo, ya que un nombre de atributo puede tomar diferentes valores sobre un cierto conjunto que se denomina dominio.
+          </p>
+
+        </article>
+        <p class="mt-5 fs-6">A un valor de un atributo determinado o definido en el dominio dado, en un cierto momento del tiempo, se denomina ocurrencia del atributo.</p>
+
+        <p class="fs-6">Por ejemplo:</p>
+
+        <div class="d-inline fs-6">Atributo</div> <span class="fs-6 ms-2 fw-bold">Color</span>
+        <br>
+        <div class="d-inline fs-6">Dominio</div>
+        <span class="fs-6 ms-2 fw-bold">{Azul, Rojo, Verde,...}</span>
+        <br>
+        <div class="d-inline fs-6">Ocurrencia</div><span class="fs-6 ms-2 fw-bold">Rojo</span>
+
+        <h3 class="mt-5 fs-5 text-decoration-underline">Definición</h3>
+
+        <article class="mt-5 p-3 bg-secondary rounded">
+
+          <p class="fs-6 p-5 bg-primary-subtle mt-4 fw-semibold">
+            <span class="fw-bold">Artículo o registro:</span>
+            Una colección de campos asociados es un artículo o registro y representa un objeto con sus propiedades.
+
+          </p>
+        </article>
+        <p class="mt-5 fs-6">Por ejemplo: el nombre o tipo de artículo puede ser “Profesor”, que esté formado por los siguientes tipos de campos o atributos:
+
+        </p>
+        <div class="d-inline fs-6 fw-bold">NUM_IDENT:</div><span class="fs-6 ms-2">número de identidad del profesor</span><br>
+        <div class="d-inline fs-6 fw-bold">NOM_PROF:</div><span class="fs-6 ms-2">nombre del profesor</span>
+        <br>
+        <div class="d-inline fs-6 fw-bold">CAT_DOC:</div><span class="fs-6 ms-2">categoría docente del profesor</span>
+        <br>
+        <div class="d-inline fs-6 fw-bold">DPTO:</div><span class="fs-6 ms-2">departamento docente al que pertenece el profesor.</span>
+        <br>
+		<br>
+        <p class="fs-6 ms-2">Una <span class="fw-bold">ocurrencia</span> de este artículo puede ser:
+
+          <span class="fw-bold">45112801731 Hdez Roberto PA Computación.</span>
+
+          El tercer nivel es de los datos propiamente dichos, representados mediante cadenas de caracteres o de bits. En este nivel es necesario tener en cuenta la diferencia entre tipo de dato y valor del dato.
+
+          Pasemos ahora a estudiar algunos de los elementos de una base de datos relacional.
+
+          El primer elemento es la tabla donde almacenaremos el conjunto de datos, es el objeto más importante de nuestra base de datos y está formada por columnas que corresponden a cada uno de los campos o atributos, las cuales deben tener un nombre. Por otro lado, las filas conforman lo que llamamos registros o artículos.
+
+          Pero una BD no está compuesta sólo por las Tablas; otros elementos ayudan a hacer más viable el procesamiento de los datos por los SGBD, ellos son: las consultas, los formularios y los informes.
+        </p>
+        <h3 class="fs-5 text-decoration-underline">Definición</h3>
+
+        <article class="mt-5 mb-5 p-3 bg-secondary rounded">
+
+          <p class="fs-6 p-5 bg-primary-subtle mt-4 fw-semibold">
+
+            <span class="fw-bold">Consultas:</span>
+            Las consultas son herramientas que permiten hacer flexible el tratamiento del conjunto de datos, respondiendo a una pregunta que se le hace a la BD, pudiendo utilizarse para ver y analizar datos de las tablas de diferentes maneras.
+
+          </p>
+
+        </article>
+        <h3 class="fs-5 text-decoration-underline">Definición</h3>
+
+        <article class="mt-5 mb-5 p-3 bg-secondary rounded">
+
+          <p class="fs-6 p-5 bg-primary-subtle mt-4 fw-semibold">
+
+            <span class="fw-bold">Formularios:</span>
+
+            Los formularios son una herramienta para hacer más amistosos los recursos de los SGBD, conduce a facilitar la entrada y salida de información digital por pantalla y la opción de impresión en papel, al tener la posibilidad de establecer un formato en pantalla para la captura y lectura de datos y su posible impresión en papel, acorde a sus necesidades.
+
+          </p>
+
+        </article>
+        <h3 class="fs-5 text-decoration-underline">Definición</h3>
+
+        <article class="mt-5 mb-5 p-3 bg-secondary rounded">
+
+          <p class="fs-6 p-5 bg-primary-subtle mt-4 fw-semibold">
+
+            <span class="fw-bold">Informes:</span>
+            Los informes son la herramienta que permite preparar los registros de la base de datos de forma personalizada para imprimirlos.
+
+          </p>
+
+        </article>
+        <p class="fs-6">Ya hemos analizado los conceptos fundamentales que debes conocer sobre las Bases De Datos y los Sistemas de Gestión de Bases de Datos. Pasemos ahora a la creación de bases de datos sencillas utilizando como herramienta el SQLiteAdministrator como SGBD. Aplicación sencilla que permite administrar bases de datos SQLite.
+
+        </p>
+        <h3 id="creando" class="text-left fw-bold fs-4 mt-5 text-secondary">1.2 Creando bases de datos con SQLiteAdministrator.
+
+        </h3>
+
+        <hr>
+        <p class="fs-6">Comencemos analizando las características de SQLite.
+
+          SQLite es un SGBD muy similar al conocido Access del mundo Office. SQLite es una biblioteca en C que implementa un motor de bases de datos SQL, fue escrito por D. Richard Hipp en el año 2000 y es un proyecto de código abierto, pero a diferencia de este posee una serie de ventajas que explicaremos a continuación. Para comenzar es multiplataforma y cumple con los estándares (en su mayoría) SQL92, es ideal para trabajar con volúmenes medianos o pequeños de información, de manera ágil y eficiente, aunque sus diseñadores plantean que es posible manejar bases de datos de 2 terabytes sin mayores inconvenientes. Además debemos tener claro que SQLite es una base de datos embebida, por lo que no requiere de un programa adicional para ejecutarse, sólo basta con agregar el archivo de la base de datos al instalador de nuestra aplicación para que sea funcional en cualquier máquina donde se instale.
+
+          Este es un sistema completo de bases de datos que soporta múltiples tablas, índices, triggers y vistas. El formato de la base de datos es multiplataforma e indistintamente se puede utilizar el mismo archivo en sistemas de 32 y 64 bits y se almacena en un único fichero, emplea registros de tamaño variable de forma tal que se utiliza el espacio en disco que es realmente necesario en cada momento.
+
+		<br>         
+		 Tiene un código fuente entendible y accesible para programadores promedio, aunque para explotar el sistema no hay que ser programador. Todas las funciones y estructuras están bien documentadas. No necesita un proceso desde un servidor ya que lee y escribe directamente sobre archivos que se encuentran en el disco duro.
+
+          Existe un programa independiente de nombre SQLite que puede ser utilizado para consultar y gestionar los ficheros de base de datos SQLite. También sirve como ejemplo para la escritura de aplicaciones utilizando la biblioteca SQLite.
+
+          SQLite se puede usar en modo ventana de comandos (Shell) o embebido en aplicaciones de código (casi cualquier lenguaje de programación directamente o indirectamente) por ejemplo C, C++, Bash, etc. Se puede utilizar con OpenOffice mediante la aplicación de los manipuladores ODBC adecuados.
+
+          En la actualidad gestionar las bases de datos SQLite se hace muy fácil con SQLiteAdministrator, herramientas totalmente gratuita y funcional en todos los operativos hasta la fecha, además tienen el agregado de que se puede configurar el idioma español. 
+		  <br>         
+		  Esta aplicación será la que emplearás para la gestión de tus bases de datos, También pudiera hablarse de otras herramientas para la gestión de Base de Datos SQLite como SQLiteManagent, SQLiteExpert, etc. Además de que navegadores como el Firefox poseen plugins para gestionar Base de Datos SQLite.
+
+          En todos ellos los principios de funcionamiento son los mismos.
+
+          Ahora te proponemos comenzar analizando la interfaz de trabajo y las principales opciones del SQLiteAdministrator.
+
+          Lo primero que debes hacer es ejecutar la aplicación, que como no necesita ser instalada en nuestro ordenador, te resultará muy fácil pues sólo deberás abrir la carpeta que contiene el archivo ejecutable llamado “SQLiteadmin.exe” y dar doble clic sobre él.
+		  Al ejecutar la aplicación lo primero que encontrarás es la pantalla principal.		  
+</p>
+      <article class="">
+            <img class="content-img d-block mx-auto shadow" src="./fig1.1.jpg" alt="Figura 1.1" loading="lazy">
+            <figcaption class="text-center">Fig 1.1</figcaption>
+      </article>
+      <p class="fs-6 mt-3">En esta pantalla principal puedes encontrar como en todas las aplicaciones la barra de herramientas (figura 1.2) y a continuación en dos áreas básicas: A la izquierda un navegador de objetos y a la derecha se muestran las pestañas consultas SQL, resultados y Editar datos. Figura 1.3</p>
+	   <article class="">
+	  <img class="content-img d-block mx-auto shadow" src="./Fig1.2.jpg" alt="Figura 1.2" loading="lazy">
+
+	  <img class="content-img d-block mx-auto shadow" src="./Fig1.3.jpg" alt="Figura 1.3" loading="lazy">
+	              <figcaption class="text-center">Fig 1.3</figcaption>
+      </article>
+	  
+	  <p class="fs-6 mt-3">En la parte superior encontramos ocho menús que te permitirán realizar todas las operaciones que necesites.
+En el menú Base de datos (figura 1.4) encontrarás opciones similares a las de otros sistemas de aplicación donde podrás crear una nueva base de datos, abrir una existente, acceder a las utilizadas recientemente, limpiar, cerrar la base de datos, migrar a SQLite3, SQL Base de datos y salir de la aplicación.
+ En los menús Tabla, Índice, Ver y Trigger (figura 1.5)  aparecen nuevo, editar y eliminar opciones  básicas a realizar con los objetos de la base de datos.
+ </p>
+  <article class="">
+	  <img class="content-img d-block mx-auto shadow" src="./Fig1.4-1.5.jpg" alt="Figura 1.4-1.5" loading="lazy">
+	              <figcaption class="">Fig 1.4</figcaption><figcaption class="">Fig 1.5</figcaption>
+      </article>
+	  <p class="f-6">En el menú consultas (figura 1.6) podrás agregar, abrir, guardar, eliminar, ejecutar con o sin resultado, utilizar en vista nueva o utilizar en Trigger nuevo  las consultas a tu base de datos mediante líneas de código. 
+<br>
+En el menú Datos (figura 1.7) podrás exportar e importar datos.
+<br>
+Por  último como es costumbre en todas las aplicaciones aparece el menú Ayuda (figura 1.8) donde podrás encontrar una información general de la aplicación, un registro de errores y tendrás la posibilidad de cambiar el idioma a la aplicación. 
+</p>
+<article>
+	  <img class="content-img d-block mx-auto shadow" src="./Fig1.6.jpg" alt="Figura 1.6" loading="lazy">
+	              
+
+	  <img class="content-img d-block mx-auto shadow" src="./Fig1.7.jpg" alt="Figura 1.7" loading="lazy">
+	              
+       <img class="content-img d-block mx-auto shadow" src="./Fig1.8.jpg" alt="Figura 1.8" loading="lazy">
+	              
+	  </article>
+ <p class="fs-6 mt-3">Después de haber analizado los elementos fundamentales de la interfaz de trabajo, les proponemos pasar a la creación de una base de datos y alguno de sus objetos a partir de la solución práctica del siguiente ejercicio.
+	 <br>
+	 <br>
+	 <b>Práctica guiada</b> 
+	 <br>
+En tu centro escolar la secretaria docente necesita controlar los datos personales de todos los educandos de la escuela, dígase: nombre, apellido, dirección, edad, fecha de nacimiento, Carnet de Identidad (CI) y teléfono. También el grado que cursa y el grupo en el que se encuentra matriculado. La tabla que aparece a continuación muestra los datos de 10 educandos que son matrícula de la escuela. Crea una base de datos que permita la gestión y el control de esta información por la secretaria docente. Además crea un informe donde aparezcan sólo los educandos que tengan 15 años cumplidos.
+Recuerda que
+Una buena práctica a seguir en la creación de una base de datos, tiene en cuenta:
+Es recomendable que los nombres de los ficheros de las Bases de datos no tengan espacios, tildes ni ñ, eso evitará conflictos en el acceso a la base de datos, y sobre todo en Linux.
+Lo aconsejable es que la base de datos no se guarde en la misma partición del sistema operativo para evitar pérdida de la información, si este deja de funcionar correctamente y es necesario reinstalar.
+</p>
+
+	  <img class="content-img d-block mx-auto shadow" src="./tabla.jpg" alt="Tabla explicativa" loading="lazy">
+	              
+      <img class="content-img d-block mx-auto shadow" src="./tabla1.jpg" alt="Tabla explicativa" loading="lazy">
+	  <p class="fs-6 mt-3">
+Para solucionar este ejercicio debemos comenzar por la parte más importante que es definir en papel el diseño de nuestra base de datos. Esto consiste en analizar el problema y establecer cuáles serán los campos que debemos crear, qué nombres recibirán y los tipos de datos que se almacenarán en cada uno de ellos, así como, sus propiedades.
+
+ En nuestro caso de la lectura y análisis de la situación propuesta se puede concluir que la base de datos podría nombrarse “Control de educandos”, la misma tendría una tabla nombrada “Datos Personales”  y dicha tabla estaría formada por los siguientes campos:
+</p>
+<ul class="fs-6">
+ <li class="p-2">Nombre</li>
+ <li class="p-2">Apellidos</li>
+ <li class="p-2">Dirección Particular</li>
+ <li class="p-2">Edad</li>
+ <li class="p-2">Fecha de Nacimiento</li>
+ <li class="p-2">CI</li>
+ <li class="p-2">Teléfono</li>
+ <li class="p-2">Grado</li>
+ <li class="p-2">Grupo</li>
+</ul>
+<p class="fs-6">Ahora bien ¿Qué tipo de datos nos brinda SQLite para almacenar nuestros datos en cada uno de estos campos? 
+Lo primero que debes saber es que el tipo de datos SQLite es un atributo que especifica el tipo de datos de cualquier objeto. Cada columna, variable y expresión tiene relación con el tipo de datos en SQLite y el tipo de datos de un valor se asocia con el valor en sí, no con su contenedor. 
+Cada valor almacenado en una base de datos SQLite tiene una de las siguientes clases de almacenamiento:
+</p>
+ <img class="content-img d-block mx-auto shadow" src="./tabla2.jpg" alt="Tabla explicativa" loading="lazy">
+ <p class="fs-6 mt-3">La clase de almacenamiento de SQLite es ligeramente más general que un tipo de datos. La clase de almacenamiento INTEGER, por ejemplo, incluye 6 diferentes tipos de datos enteros de diferentes longitudes.
+SQLite apoya el concepto de typeaffinity en columnas. Cualquier columna todavía puede almacenar cualquier tipo de datos, pero la clase de almacenamiento preferido para una columna se llama su affinity. Cada columna de la tabla en una base de datos SQLite3 se le asigna una de las siguientes tipos de afinidades:
+</p>
+ <img class="content-img d-block mx-auto shadow" src="./tabla4.jpg" alt="Tabla explicativa" loading="lazy">
+ <p class="fs-6 mt-3">La siguiente tabla te relaciona algunos tipos de datos con una afinidad:
+</p>
+ <img class="content-img d-block mx-auto shadow" src="./tabla5.jpg" alt="Tabla explicativa" loading="lazy">
+ <img class="content-img d-block mx-auto shadow" src="./tabla6.jpg" alt="Tabla explicativa" loading="lazy">
+ <img class="content-img d-block mx-auto shadow" src="./tabla7.jpg" alt="Tabla explicativa" loading="lazy">
+ <img class="content-img d-block mx-auto shadow" src="./tabla8.jpg" alt="Tabla explicativa" loading="lazy">
+ <p class="fs-6 mt-3">También debes saber que SQLite no tiene una clase de almacenamiento de Boole separada. En lugar de ello, los valores booleanos se almacenan como números enteros 0 (false) y 1 (true)  y tampoco una para almacenar fechas y / o tiempos, pero es capaz de almacenar fechas y horas como valores de texto, real o entero: </p>
+ <img class="content-img d-block mx-auto shadow" src="./tabla9.jpg" alt="Tabla explicativa" loading="lazy">
+ <p class="fs-6 mt-3">Bueno después de esta explicación podemos decir que la tabla de nuestra base de datos quedaría de la siguiente forma:</p>
+ <ul class="fs-6">
+ <li class="p-2">Nombre. Sería un campo de tipo Texto (Text) y no puede ser vacío.</li>
+ <li class="p-2">Apellidos. Sería un campo de tipo Texto (Text) y no puede ser vacío</li>
+ <li class="p-2">Dirección Particular. Sería un campo de tipo Texto (Text) </li>
+ <li class="p-2">Edad. Sería un campo de tipo Entero (Integer)</li>
+ <li class="p-2">Fecha de Nacimiento. Sería un campo de tipo fecha (Date)</li>
+ <li class="p-2">CI . Sería un campo de tipo Texto (Text) y no puede ser vacío</li>
+ <li class="p-2">Teléfono. Sería un campo de tipo Entero (Integer)</li>
+ <li class="p-2">Grado. Sería un campo de tipo Texto (Text) </li>
+ <li class="p-2">Grupo. Sería un campo de tipo Texto (Text)</li>
+ </ul>
+ <p class="fs-6">Ya hemos analizado el ejercicio y establecido el diseño de nuestra base de datos pasemos ahora a su creación en SQLiteAdministrator. 
+Como es lógico comenzarás por abrir la aplicación y en el menú Base de Datos, seleccionamos la opción nuevo o simplemente damos clic en el ícono de acceso rápido. Seguidamente te encontrarás en la ventana donde deberás indicar el nombre y la ubicación de la base de datos.  En nuestro caso la nombraremos “Control de Educandos” y la ubicaremos en mis documentos. Terminaremos el procedimiento haciendo clic en Guardar. Figura 1.9
+Es importante que sepas que en los nombres de tablas y sus campos no puedes utilizar acentos, números, espacios, caracteres especiales ni el sufijo sqlite. Además SQLiteAdministrator nos ofrece sólo dos tipos de extensiones para crear una base de datos SQLite las cuales son.
+</p>
+<ul class="fs-6">
+<li class="p-2">SQLite3 db: Que corresponde a la versión 3 de SQLite, la extensión del archivo generado es  (.s3db)</li>
+<li class="p-2">SQLite2 db: Corresponde a la versión 2, que poco se usa actualmente, la extensión del archivo generado es (.sdb)
+</li>
+</ul>
+<img class="content-img d-block mx-auto shadow" src="./Fig1.9.jpg" alt="Figura 1.9" loading="lazy">
+<p class="fs-6 mt-3">Seguidamente aparecerá frente a ti la pantalla donde se muestra los diferentes elementos de la base de datos y en el extremo izquierdo de la ventana te aparece una notificación diciendo que la base de datos fue creada. Figura 1.10
+</p>
+<img class="content-img d-block mx-auto shadow" src="./Fig1.10.jpg" alt="Figura 1.10" loading="lazy">
+<p class="fs-6 mt-3">Ya tenemos creada nuestra base de datos, ahora llegó el momento de crear nuestra tabla esto lo haremos seleccionando en el menú tabla la opción nuevo. Inmediatamente aparecerá una nueva ventana donde asignaremos el  nombre a la tabla, que como recordarás propusimos que fuera “Datos personales” (Figura 1.11). Como te habrás dado cuenta en esta ventana aparecen seis botones, que nos permitirán agregar, editar o eliminar campos, establecer la llave principal, crear y cancelar la operación.
+</p>
+<img class="content-img d-block mx-auto shadow" src="./Fig1.11.jpg" alt="Figura 1.11" loading="lazy">
+<p class="fs-6 mt-3">Como ya tenemos la tabla creada pasaremos ahora a adicionar cada uno de los campos.  Esto lo haremos dando clic en el botón Agregar Campo. Al ejecutar esta acción aparecerá una nueva ventana donde estableceremos el nombre del campo, su tipo y propiedades (Figura 1. 12 a, b). Comenzaremos por el Campo nombre donde definiremos como tipo de dato texto y la condición que no sea vacío. 
+</p>
+<img class="content-img d-block mx-auto shadow" src="./Fig1.12.jpg" alt="Figura 1.12" loading="lazy">
+<p class="fs-6 mt-3">Repetirás el procedimiento tantas veces como campos necesites crear en tu tabla. Al concluir debes dar clic en el botón crear para hacer efectiva la creación de la misma. Al hacerlo nos aparece inmediatamente la tabla creada en el panel de navegación. (Figura 1.13) No olvides que puedes crear todas las tablas que necesites.
+</p>
+<img class="content-img d-block mx-auto shadow" src="./Fig1.13.jpg" alt="Figura 1.13" loading="lazy">
+<p class="fs-6 mt-3">Ahora vamos a agregar los registros a nuestra tabla. Para hacerlo deberás seleccionar la tabla y luego dar clic en la pestaña editar datos. Inmediatamente te aparecerá la estructura completa de la tabla y comenzarás a adicionar cada registro dando doble clic en el campo donde agregarás la información. Figura 1.14</p>
+<img class="content-img d-block mx-auto shadow" src="./Fig1.14.jpg" alt="Figura 1.14" loading="lazy">
+<p class="fs-6 mt-3">Para que este trabajo de manipular los registros sea más sencillo tenemos una barra de herramientas con varios botones que nos permiten agregar, modificar y eliminar registros de manera más sencilla. Figura 1.15
+
+</p>
+<img class="content-img d-block mx-auto shadow" src="./Fig1.15.jpg" alt="Figura 1.15" loading="lazy">
+<p class="fs-6 mt-3">Bueno hasta aquí los elementos básicos de la creación de base de datos con SQLiteAdministrator, ahora te propongo que te dirijas a la sección de ejercicios para que desarrolles habilidades en la creación de bases de datos. </p>
+</section>
+      <hr>
+      <section class="section3 min-vh-100 bg-body-tertiary my-3 d-flex flex-column justify-content-center align-items-center" id="section3">
+        <h2 class="fs-4 text-center text-secondary"> Si les gustó el contenido me pueden enviar sus comentarios a mi correo <a class="fs-6 link" href="" target="_blank">osvanybreffbuzon@gmail.com</a></h2>
+
+        <form class="contact-form shadow bg-dark-subtle mt-3 pb-2 rounded" action="https://formsubmit.co/osvanybreffbuzon@gmail.com" method="POST">
+
+          <legend class="text-center text-dark fw-semibold">Ingrese los datos</legend>
+
+          <input class="mx-auto rounded" name="name" type="text" placeholder="Entre el nombre" required pattern="^[A-Za-zÁáÉéÍíÓóÚúÜüÑñ\s]+$" title="Nombre solo acepta letras y espacios en blanco" />
+
+          <input class="mx-auto rounded" name="email" type="email" placeholder="Entre el correo" required title="Email solo acepta un correo válido" />
+
+          <input class="mx-auto rounded" name="subject" type="text" required placeholder="Entre el asunto" title="El campo asunto es requerido" />
+
+          <textarea class="mx-auto rounded" name="comments" cols="50" rows="3" required placeholder="Escriba un comentario" maxlength="250" title="El campo solo admite 250 caracteres"></textarea>
+
+          <input type="submit" class="btn btn-primary text-light" value="Enviar" />
+
+          <div class="contact-form-loader none">
+
+            <p class="text-center fs-4">Enviando los datos</p>
+
+          </div>
+
+          <div class="contact-form-response none">
+
+            <p class="text-center fs-3">Los datos han sido enviados</p>
+
+          </div>
+
+        </form>
+      </section>
+      
+      <section class="section4 min-vh-100 bg-body-tertiary my-3" id="section4">
+        <h2 class="fs-4 text-center mt-5 text-secondary">En esta sección te propongo los siguientes ejercicios para que consolides tus conocimientos</h2>
+        <article class="task1 mt-4">
+			<span class="material-symbols-outlined">
+assignment
+</span>
+<h3 class="fw-bold fs-4 mt-6 d-inline ms-2">Actividad práctica guiada</h3>
+		
+	
+        <p class="fs-6 mt-3">En tu escuela se desea controlar la bibliografía existente como fondo bibliotecario teniendo en cuenta el Título de la publicación, Autor, Tipo de publicación, otros autores, ciudad de edición, editorial, año, cantidad de páginas, clasificación y precio. Crea la base de datos que permita solucionar este problema y muestra cuántas publicaciones pertenecen a la editorial Pueblo y Educación.
+
+          Nota: Para solucionar el ejercicio ve a la biblioteca de tu escuela y recopila toda la información necesaria para introducir al menos 10 registros en tu tabla.
+		</p>
+		</article>
+		 <article class="task1">
+        <span class="material-symbols-outlined">
+assignment
+</span>
+<h3 class="fw-bold fs-4 mt-6 d-inline ms-2">Actividad práctica guiada</h3>
+		
+        <p class="fs-6 mt-3">Una empresa de taxis de Ciudad de la Habana ofrece servicio a varios hospitales de esa ciudad. En la empresa trabajan choferes, de los cuales se conoce su número de identidad, nombre y años de servicio. De los taxis de la empresa se tiene registro la chapa, el número del motor, la marca y el modelo. Un taxi puede ser conducido por diferentes choferes en distintos momentos, pero un chofer siempre conduce el mismo taxi. Además, se conoce la cantidad de kilómetros totales recorridos por un chofer en su taxi. De cada hospital se conoce su nombre, tipo y dirección. Un chofer le brinda servicios (realiza viajes) a distintos hospitales y a un hospital le brindan servicios distintos choferes, así como se tiene información de la cantidad de viajes realizados por cada chofer a cada hospital. Crea la base de datos que permita controlar la información relacionada con los taxis, sus choferes y rutas.
+
+        </p>
+		</article>
+		
+		<article class="task1">
+        <span class="material-symbols-outlined">
+assignment
+</span>
+<h3 class="fw-bold fs-4 mt-6 d-inline ms-2">Actividad práctica guiada</h3>
+		
+        <p class="fs-6 mt-3">Una empresa vende productos a varios clientes. Se necesita conocer los datos
+ personales de los clientes (nombre, apellidos, dni, dirección y fecha de nacimiento). Cada producto tiene un nombre y un código, así como un precio unitario. Un cliente puede comprar varios productos a la empresa, y un mismo producto puede ser comprado por varios clientes. Los productos son suministrados por diferentes proveedores. Se debe tener en cuenta que un producto sólo puede ser suministrado por un proveedor, y que un proveedor puede suministrar diferentes productos.
+</p>
+		</article>
+		
+      </section>
+     
+      <section id="section5" class="section5 min-vh-100 bg-body-tertiary my-3">
+	  <h2 class="fs-4 text-center mt-5 text-secondary">Aquí encontrarás múltiples recursos relacionados con las bases de datos</h2>
+	  
+	  <section class="resourses row g-3 justify-content-center mt-5">
+	  <article class="col-12 col-md-4 text-center">
+	  <div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/OuJerKzV5T0?si=5Q3dHWn8KqydX_16" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+	  <figcaption class="text-iframe p-3">Curso completo de SQL</figcaption>
+	  </article>
+	  <article class="col-12 col-md-4 text-center">
+	  <div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/knVwokXITGI?si=vsITFMsutSxfRo0C" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+	 <figcaption class="text-iframe p-3">Curso de bases de datos</figcaption>
+	 </article>
+	  <article class="col-12 col-md-4 text-center">
+	  <div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/8K1PKSqHFRQ?si=o5Pey6jK-f_9DQgU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+	 <figcaption class="text-iframe p-3">SQL o NoSQL</figcaption>
+	 </article>
+	 </section>
+	 <h2 class="fs-6 text-start mt-5 text-secondary">Aquí te dejo el enlace para que descargues el contenido en PDF</h2>
+	 <a class="link-primary" href="./EjerciciosMERyModeloRelacionalConSolucionesUPV.pdf" download="Todo sobre bases de datos"><i class="bi bi-download">Todo sobre bases de datos</i></a>
+	  </section>
+    </div>
+  </main>
+  <footer class="vh-40 p-3 d-flex-column justify-content-center align-items-center bg-dark-subtle">
+    <section class="container d-flex justify-content-between align-items-center">
+      <a class="icon"><i class="bi bi-whatsapp"></i></a>
+      <a class="icon"><i class="bi bi-instagram"></i></a>
+      <a class="icon"><i class="bi bi-facebook"></i></a>
+      <a class="icon"><i class="bi bi-github"></i></a>
+    </section>
+    <p class="text-center mt-5">&copy; Todos los derechos reservados</p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script src="./script.js"></script>
+</body>
+
+</html>
