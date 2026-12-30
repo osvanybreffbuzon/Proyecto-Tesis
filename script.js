@@ -65,11 +65,14 @@ function contactFormValidation() {
       );
       const data = await res.json();
       if (!res.ok || String(data.success) !== "true") throw new Error();
-      $form.reset();
-      msg.textContent = "Los datos han sido enviados";
-    } catch {
+      
+      else 
+        msg.textContent = "Los datos han sido enviados";
+ 
+ } catch {
       msg.textContent = "No se pudo enviar. Inténtalo otra vez.";
     } finally {
+      $form.reset();
       loader.classList.add("none");
       box.classList.remove("none");
       setTimeout(() => box.classList.add("none"), 5000);
